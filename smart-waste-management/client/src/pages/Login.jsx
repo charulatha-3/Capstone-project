@@ -1,0 +1,11 @@
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Leaf, ArrowRight } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+export default function Login() {
+ const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [error,setError]=useState(''); const [busy,setBusy]=useState(false);
+ const {login}=useAuth(); const navigate=useNavigate();
+ async function submit(e){e.preventDefault();setError('');setBusy(true);try{await login(email.trim(),password);const u=JSON.parse(localStorage.getItem('swm_user'));navigate(u.role==='admin'?'/admin':'/my-reports');}catch(err){setError(err.message);}finally{setBusy(false);}}
+ return <AuthScreen><div className="auth-heading"><span className="eyebrow">WELCOME BACK</span><h1>Make your area<br/><em>cleaner.</em></h1><p>Sign in to report waste and follow your community's progress.</p></div><form className="auth-form" onSubmit={submit}><label>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" required/></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter your password" minLength="6" required/></label>{error&&<div className="alert error">{error}</div>}<button className="primary-btn full" disabled={busy}>{busy?'Signing in...':'Sign in'} <ArrowRight size={17}/></button></form><p className="auth-switch">New to CleanLoop? <Link to="/register">Create an account</Link></p></AuthScreen>;
+}
+function AuthScreen({children}){return <div className="auth-page"><div className="auth-visual"><div className="auth-brand"><Leaf/> CleanLoop</div><div className="visual-copy"><span>SMALL ACTIONS. CLEANER COMMUNITIES.</span><h2>A cleaner tomorrow<br/>starts with <i>your report.</i></h2><p>Helping communities take action, one neighbourhood at a time.</p></div><div className="visual-footer">COMMUNITY • RESPONSIBILITY • IMPACT</div></div><div className="auth-panel"><div className="auth-mobile-brand"><Leaf/> CleanLoop</div>{children}</div></div>; }
