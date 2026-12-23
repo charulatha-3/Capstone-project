@@ -1,0 +1,5 @@
+import {Link} from 'react-router-dom';
+export function About(){return <Static title="A cleaner future is a shared effort." text="CleanLoop AI is designed to connect community members, municipal administrators and collection teams through a transparent reporting and response workflow."/>}
+export function Contact(){return <Static title="Let’s make your neighborhood cleaner." text="For platform support, contact your local CleanLoop administrator. This starter does not send contact messages until an email or support service is configured."/>}
+export function Legal(){return <Static title="Privacy & community terms" text="This development starter stores account and report data in the MongoDB database configured by its operator. Operators must publish reviewed privacy, retention, consent and service terms before public launch."/>}
+function Static({title,text}:{title:string;text:string}){return <section className="static-page"><span className="eyebrow">CLEANLOOP AI</span><h1>{title}</h1><p>{text}</p><Link to="/register" className="btn btn-primary">Join the clean loop</Link></section>}
